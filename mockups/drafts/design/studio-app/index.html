@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Студия">
+<title>Пульт студии · Wormalien</title>
+<script>
+try {
+  const c = JSON.parse(localStorage.getItem('studio-app.last-light.v1') || 'null');
+  const g = c && Array.isArray(c.groups) ? c.groups.find(x => x && x.on && x.br > 0 && /^#[0-9a-f]{6}$/i.test(x.c || '')) : null;
+  if (g) {
+    const n = parseInt(g.c.slice(1), 16);
+    const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(',');
+    document.documentElement.style.setProperty('--wash-rgb', rgb);
+  }
+} catch {}
+</script>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="../../../studio-controls.css">
+<link rel="stylesheet" href="./app.css?v=2112k">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="bulb" viewBox="0 0 24 24"><path d="M8.5 15.3a6.1 6.1 0 1 1 7 0c-.85.65-1.12 1.45-1.12 2.2H9.62c0-.75-.27-1.55-1.12-2.2ZM10 20h4m-3 2h2"/></symbol>
+ <symbol id="fan" viewBox="0 0 24 24"><path d="M12 10c-2-2-4-5-1-7 3-2 7 1 7 3-2-1-4 1-5 4m1 2c2-2 5-4 7-1 2 3-1 7-3 7 1-2-1-4-4-5m-2 1c2 2 4 5 1 7-3 2-7-1-7-3 2 1 4-1 5-4m-1-2c-2 2-5 4-7 1-2-3 1-7 3-7-1 2 1 4 4 5"/><circle cx="12" cy="12" r="2"/></symbol>
+ <symbol id="tv" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 21h8m-4-3.5V21"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 15.4A9.2 9.2 0 0 1 8.6 3.3 9 9 0 1 0 20.7 15.4Z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 21h8m-4-3.5V21m-2-13v6l5-3-5-3Z"/></symbol>
+ <symbol id="remote" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M12 6v4m-2-2h4m-3 6h2m-2 3h2"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3L12 2.5Zm0 9.5v9.5M3.5 7.3 12 12l8.5-4.7"/></symbol>
+ <symbol id="power" viewBox="0 0 24 24"><path d="M12 3v8m4.9-5.2a8 8 0 1 1-9.8 0"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="lustre" viewBox="0 0 24 24"><path d="M12 2v3.2M3.6 5.2h16.8"/><path d="M5 5.2v6.2M12 5.2v6.2M19 5.2v6.2"/><path d="M3.4 11.4h3.2L5 14.4zM10.4 11.4h3.2L12 14.4zM17.4 11.4h3.2L19 14.4z"/></symbol>
+ <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></symbol>
+ <symbol id="sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8m0-4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16m0 4v-4h-4"/></symbol>
+</svg>
+<main id="app" data-screen="home" aria-busy="true">
+ <header class="top">
+  <button type="button" id="back-button" class="icon-button back" aria-label="К общему виду" hidden><svg aria-hidden="true"><use href="#back"/></svg></button>
+  <div class="heading"><h1 id="title" tabindex="-1">Моя студия</h1><div class="header-meta"><p id="subtitle"></p><span id="live-state" class="preview-label" role="status" title="Состояние связи с платой пульта">Проверяю связь…</span> <a class="preview-label" id="wled-link" href="http://192.168.10.143" target="_blank" rel="noopener" title="Открыть веб-интерфейс WLED">WLED ↗</a> <a class="preview-label" id="settings-link" href="http://192.168.10.174:8198/admin/" target="_blank" rel="noopener" title="Настройки платы, пульты, микрофон">Настройки ↗</a></div></div>
+ </header>
+ <div id="scene" class="scene" aria-label="3D-комната"><div id="scene-view"><div id="loading" class="splash" role="status"><div class="splash-cube" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#cube"/></svg></div><span class="splash-title">WORMALIEN</span><span class="splash-sub">Подключаю студию…</span></div></div><p class="scene-hint" aria-hidden="true">Повернуть · Приблизить</p></div>
+ <section id="home" aria-label="Управление студией"><div id="quick" class="quick" aria-label="Быстрые команды"></div><nav id="sections" aria-label="Настройки студии"></nav></section>
+ <section id="detail" aria-label="Настройки" hidden></section>
+ <footer class="footer"><b>WORMALIEN</b><span>Студия звукозаписи</span></footer>
+</main>
+<dialog id="preset-dialog" aria-labelledby="preset-title">
+ <form id="preset-form"><h2 id="preset-title">Сохранить как пресет</h2><label for="preset-name">Название</label><input id="preset-name" maxlength="32" required autocomplete="off"><p id="preset-error" role="status"></p><div><button type="button" id="cancel-preset">Отмена</button><button type="submit" class="primary">Сохранить</button></div></form>
+</dialog>
+<script type="module" src="./app.js?v=2312b"></script>
+</body></html>

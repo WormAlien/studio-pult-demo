@@ -1,0 +1,4 @@
+.door-steps {display:flex;align-items:center;gap:6px;min-width:0}
+.door-title {flex:1;font-size:14px;font-weight:600;line-height:1.2}
+.door-steps .secondary {flex:none;min-height:44px;padding:0 11px}
+.master-note:empty {display:none}
